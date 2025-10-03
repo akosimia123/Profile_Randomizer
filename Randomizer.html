@@ -1,0 +1,92 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>randomize using bootstrap</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+</head>
+<body class="container mt-5">
+
+    <div class="mb-3 text-center">
+        <img id="randomImage" src="" alt="Random" class="img-fluid mb-3" style="max-width: 300px; display: none;">
+        <div id="info" class="mb-3"></div>
+        <button id="infoBtn" class="btn btn-outline-secondary me-2">Info</button>
+        <button id="submitBtn" class="btn btn-outline-secondary">Submit</button>
+    </div>
+
+    <div id="subjectsTable" style="display: none;">
+        <table class="table table-bordered">
+            <thead>
+                <tr>
+                    <th>Subjects</th>
+                    <th>Subject Code</th>
+                </tr>
+            </thead>
+            <tbody>
+                <tr>
+                    <td>Advance Database</td>
+                    <td>IT 8/L</td>
+                </tr>
+                <tr>
+                    <td>Web System Technologies</td>
+                    <td>IT 11/L</td>
+                </tr>
+                <tr>
+                    <td>Ethics</td>
+                    <td>GE-ET</td>
+                </tr>
+                <tr>
+                    <td>IT Elective 3</td>
+                    <td>IT E3/L</td>
+                </tr>
+            </tbody>
+        </table>
+    </div>
+
+    <script>
+        const images = [
+            {
+                src: "image1.jpg",
+                info: `<strong>INFORMATION</strong><br>
+                       Name: Amy<br>
+                       Age: 21<br>
+                       Program: BSIT<br>
+                       Talent: Manifest`
+            },
+            {
+                src: "image2.jpeg",
+                info: `<strong>INFORMATION</strong><br>
+                       Name: Eli Karl<br>
+                       Age: 20<br>
+                       Program: BSIT<br>
+                       Talent: Mag ML`
+            },
+            {
+                src: "image3.jpg",
+                info: `<strong>INFORMATION</strong><br>
+                       Name: Cody (asoko)<br>
+                       Breed: Labrador<br>
+                       Talent: Kain/Tulog`
+            }
+        ];
+
+        const imgElem = document.getElementById('randomImage');
+        const infoElem = document.getElementById('info');
+        const infoBtn = document.getElementById('infoBtn');
+        const submitBtn = document.getElementById('submitBtn');
+        const subjectsTable = document.getElementById('subjectsTable');
+
+        infoBtn.onclick = function() {
+            const random = images[Math.floor(Math.random() * images.length)];
+            imgElem.src = random.src;
+            imgElem.style.display = 'block';
+            infoElem.innerHTML = random.info;
+            subjectsTable.style.display = 'none';
+        };
+
+        submitBtn.onclick = function() {
+            subjectsTable.style.display = 'block';
+        };
+    </script>
+</body>
+</html>
